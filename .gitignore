@@ -1,6 +1,8 @@
 .env
+.env.s
 node_modules/
 bun.lock
+.tools/
 .DS_Store
 *.log
 # VSCode

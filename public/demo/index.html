@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlotTwist G1 HUD Demo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">Gemini 3 NYC</p>
+        <h1>PlotTwist G1 HUD Demo</h1>
+        <p class="subtitle">Glasses companion status and leaderboard preview</p>
+        <div class="pill" id="bridge-pill">Mode: Local Simulation</div>
+      </header>
+
+      <section class="grid">
+        <article class="stage card">
+          <h2>Glasses View</h2>
+          <div class="g1-shell">
+            <div class="scanline"></div>
+            <div class="hud">
+              <p id="line-primary" class="line line-primary">SUBMIT • 18s</p>
+              <p id="line-secondary" class="line line-secondary">PTS: 120   RANK: #2</p>
+              <p id="line-tertiary" class="line line-tertiary">LEAD #1 Sam:180  #2 YOU:120  #3 Ari:100</p>
+            </div>
+          </div>
+
+          <div class="mirror card-sub">
+            <h3>Host / iPhone Fallback</h3>
+            <pre id="mirror-card">SUBMIT • 18s
+PTS: 120   RANK: #2
+LEAD #1 Sam:180  #2 YOU:120  #3 Ari:100</pre>
+          </div>
+        </article>
+
+        <article class="controls card">
+          <h2>Live Controls</h2>
+
+          <section>
+            <h3>Phase</h3>
+            <div class="phase-grid" id="phase-grid">
+              <button data-phase="disconnected">Offline</button>
+              <button data-phase="lobby">Lobby</button>
+              <button data-phase="submit" class="active">Submit</button>
+              <button data-phase="watch">Watch</button>
+              <button data-phase="vote">Vote</button>
+              <button data-phase="results">Results</button>
+              <button data-phase="final">Final</button>
+            </div>
+          </section>
+
+          <section class="input-grid">
+            <label>
+              Timer (s)
+              <input id="seconds" type="number" min="0" max="99" value="18" />
+            </label>
+            <label>
+              Points
+              <input id="points" type="number" min="0" value="120" />
+            </label>
+            <label>
+              Rank
+              <input id="rank" type="number" min="1" value="2" />
+            </label>
+            <label>
+              Lobby Players
+              <input id="lobby-players" type="number" min="0" value="6" />
+            </label>
+            <label>
+              Lobby Capacity
+              <input id="lobby-capacity" type="number" min="1" value="8" />
+            </label>
+            <label>
+              Result Delta
+              <input id="delta" type="number" value="40" />
+            </label>
+          </section>
+
+          <section>
+            <h3>Leaderboard Top 3</h3>
+            <div class="leader-grid">
+              <input id="name-1" type="text" value="Sam" />
+              <input id="score-1" type="number" value="180" />
+              <input id="name-2" type="text" value="You" />
+              <input id="score-2" type="number" value="120" />
+              <input id="name-3" type="text" value="Ari" />
+              <input id="score-3" type="number" value="100" />
+            </div>
+          </section>
+
+          <section>
+            <h3>Toast / Event Flash</h3>
+            <div class="btn-row">
+              <button id="toast-plus">+40 PTS</button>
+              <button id="toast-winner">ROUND WINNER!</button>
+              <button id="toast-reconnect">RECONNECTED</button>
+            </div>
+            <div class="custom-toast">
+              <input id="custom-toast-text" type="text" value="PLOT TWIST!" />
+              <button id="toast-custom">Show Toast</button>
+            </div>
+          </section>
+
+          <section>
+            <h3>Demo Automation</h3>
+            <div class="btn-row">
+              <button id="autoplay-start">Start Auto Demo</button>
+              <button id="autoplay-stop">Stop</button>
+            </div>
+          </section>
+
+          <section>
+            <h3>Bridge Listener (Optional)</h3>
+            <div class="bridge-row">
+              <input id="bridge-url" type="text" value="ws://localhost:8787" />
+              <button id="bridge-connect">Connect</button>
+              <button id="bridge-disconnect">Disconnect</button>
+            </div>
+            <p class="bridge-status" id="bridge-status">Waiting for bridge connection.</p>
+          </section>
+        </article>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

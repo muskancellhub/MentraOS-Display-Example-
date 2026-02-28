@@ -5,13 +5,14 @@
   "scripts": {
     "start": "bun src/index.ts",
     "dev": "bun --hot src/index.ts",
+    "demo": "bun src/demo-server.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "@mentra/sdk": "latest",
+    "@mentra/sdk": "^2.1.22",
     "express": "^4.21.2",
     "ws": "^8.18.1"
   },

@@ -1,0 +1,360 @@
+:root {
+  --bg-0: #06141d;
+  --bg-1: #0d2629;
+  --bg-2: #221b11;
+  --card: rgba(8, 20, 28, 0.78);
+  --card-border: rgba(189, 249, 214, 0.22);
+  --accent: #8bff79;
+  --accent-soft: #d9ffbd;
+  --ink: #ecf9f2;
+  --muted: #9eb9b1;
+  --warn: #ffca73;
+  --danger: #ff6b5e;
+  --mono: "IBM Plex Mono", "Menlo", "Monaco", monospace;
+  --display: "Avenir Next Condensed", "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--display);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 15%, rgba(91, 211, 199, 0.18), transparent 35%),
+    radial-gradient(circle at 90% 85%, rgba(255, 196, 92, 0.2), transparent 40%),
+    linear-gradient(135deg, var(--bg-0), var(--bg-1) 55%, var(--bg-2));
+  overflow-x: hidden;
+}
+
+.ambient {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.ambient-a {
+  width: 320px;
+  height: 320px;
+  background: rgba(107, 242, 188, 0.25);
+  top: -120px;
+  right: -110px;
+}
+
+.ambient-b {
+  width: 340px;
+  height: 340px;
+  background: rgba(255, 185, 79, 0.2);
+  bottom: -150px;
+  left: -120px;
+}
+
+.page {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2.2rem 1.2rem 2.8rem;
+  animation: rise 560ms ease both;
+}
+
+.hero h1 {
+  margin: 0.2rem 0;
+  letter-spacing: 0.03em;
+  font-size: clamp(1.7rem, 3.6vw, 2.8rem);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--warn);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.subtitle {
+  margin: 0.35rem 0 0.9rem;
+  color: var(--muted);
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(173, 232, 200, 0.4);
+  background: rgba(10, 32, 27, 0.62);
+  color: var(--accent-soft);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+
+.card {
+  border-radius: 18px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  padding: 1rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+.card h2 {
+  margin: 0 0 0.7rem;
+  font-size: 1.1rem;
+  letter-spacing: 0.03em;
+}
+
+.card h3 {
+  margin: 0.8rem 0 0.45rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.g1-shell {
+  position: relative;
+  min-height: 250px;
+  border-radius: 16px;
+  background:
+    linear-gradient(160deg, rgba(168, 255, 196, 0.15), rgba(9, 33, 26, 0.78) 60%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  border: 1px solid rgba(167, 246, 205, 0.34);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.scanline {
+  position: absolute;
+  inset: -4px 0;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(145, 255, 154, 0.1) 49%,
+    transparent 60%
+  );
+  animation: glide 3.8s linear infinite;
+  pointer-events: none;
+}
+
+.hud {
+  width: 100%;
+  padding: 1rem 1.1rem;
+}
+
+.line {
+  margin: 0;
+  font-family: var(--mono);
+  letter-spacing: 0.05em;
+}
+
+.line-primary {
+  font-size: clamp(1.35rem, 3.8vw, 2rem);
+  color: var(--accent);
+  text-transform: uppercase;
+  text-shadow: 0 0 14px rgba(159, 255, 149, 0.45);
+}
+
+.line-secondary {
+  margin-top: 0.42rem;
+  font-size: clamp(0.95rem, 2.8vw, 1.2rem);
+  color: #f2ffe8;
+}
+
+.line-tertiary {
+  margin-top: 0.56rem;
+  font-size: clamp(0.8rem, 2.2vw, 0.93rem);
+  color: #a7d8c0;
+}
+
+.urgent {
+  color: #ffdb96;
+  text-shadow: 0 0 18px rgba(255, 188, 74, 0.52);
+  animation: pulse 920ms ease infinite;
+}
+
+.mirror {
+  margin-top: 0.8rem;
+}
+
+.card-sub {
+  border: 1px solid rgba(182, 246, 217, 0.22);
+  border-radius: 12px;
+  padding: 0.75rem;
+  background: rgba(8, 28, 24, 0.58);
+}
+
+.mirror pre {
+  margin: 0;
+  font-family: var(--mono);
+  white-space: pre-wrap;
+  color: #daffe5;
+  line-height: 1.35;
+}
+
+section {
+  margin-top: 0.9rem;
+}
+
+.phase-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+button,
+input {
+  border-radius: 10px;
+  border: 1px solid rgba(188, 240, 214, 0.25);
+  background: rgba(8, 24, 31, 0.85);
+  color: #ecfff5;
+  font-family: var(--mono);
+  font-size: 0.86rem;
+}
+
+button {
+  padding: 0.56rem 0.6rem;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(180, 255, 164, 0.58);
+}
+
+button.active {
+  background: rgba(134, 255, 128, 0.18);
+  border-color: rgba(180, 255, 164, 0.72);
+}
+
+input {
+  width: 100%;
+  padding: 0.52rem 0.6rem;
+}
+
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+label {
+  display: grid;
+  gap: 0.3rem;
+  color: #cbe4da;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.leader-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 0.48rem;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.46rem;
+}
+
+.custom-toast,
+.bridge-row {
+  margin-top: 0.48rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.48rem;
+}
+
+.bridge-row {
+  grid-template-columns: 1fr auto auto;
+}
+
+.bridge-status {
+  margin: 0.42rem 0 0;
+  font-size: 0.82rem;
+  color: #b6d6c8;
+}
+
+.danger {
+  border-color: rgba(255, 120, 120, 0.58);
+}
+
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .phase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .input-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bridge-row {
+    grid-template-columns: 1fr;
+  }
+
+  .custom-toast {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes glide {
+  0% {
+    transform: translateY(-120%);
+  }
+  100% {
+    transform: translateY(120%);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
